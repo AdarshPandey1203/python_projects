@@ -1,0 +1,102 @@
+{% extends "layout.html" %}
+{% block title %}Account{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card card-body text-center">
+                {% if current_user.image_file != 'default.jpg' %}
+                    <img src="{{ image_file }}" alt="Profile Picture" class="rounded-circle account-img mb-3">
+                {% else %}
+                    <label for="picture" class="profile-placeholder mb-3">
+                        <span>+</span>
+                        <p>Add Photo</p>
+                    </label>
+                {% endif %}
+                <h3>{{ current_user.username }}</h3>
+                <p class="text-secondary">{{ current_user.email }}</p>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card card-body">
+                <h3>Update Account</h3>
+                <form method="POST" action="" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <div class="form-group">
+                        {{ form.username.label(class="form-control-label") }}
+                        {{ form.username(class="form-control form-control-lg") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.email.label(class="form-control-label") }}
+                        {{ form.email(class="form-control form-control-lg") }}
+                    </div>
+                    <div class="form-group" style="display: none;">
+                        {{ form.picture.label(class="form-control-label") }}
+                        {{ form.picture(class="form-control-file", id="picture") }}
+                        {% if form.picture.errors %}
+                            {% for error in form.picture.errors %}
+                                <span class="text-danger">{{ error }}</span><br>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<script>
+    document.getElementById('picture').onchange = function() {
+        this.form.submit();
+    };
+</script>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card card-body">
+                <h3>Borrowed Books</h3>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Date Borrowed</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Fine</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in transactions %}
+                            <tr>
+                                <td>{{ transaction.book_borrowed.title }}</td>
+                                <td>{{ transaction.issue_date.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ (transaction.issue_date + timedelta(days=14)).strftime('%Y-%m-%d') }}</td>
+                                <td>
+                                    {% if transaction.return_date %}
+                                        <span class="badge badge-success">Returned on {{ transaction.return_date.strftime('%Y-%m-%d') }}</span>
+                                    {% else %}
+                                        <span class="badge badge-warning">Borrowed</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if transaction.fine > 0 %}
+                                        ${{ transaction.fine }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if not transaction.return_date %}
+                                        <form action="{{ url_for('return_book', transaction_id=transaction.id) }}" method="POST">
+                                            <button type="submit" class="btn btn-sm btn-primary">Return</button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

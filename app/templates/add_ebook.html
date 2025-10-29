@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block title %}Add E-book{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card card-body">
+                <h3>Add a New E-book</h3>
+                <form method="POST" action="" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <div class="form-group">
+                        {{ form.title.label(class="form-control-label") }}
+                        {{ form.title(class="form-control form-control-lg") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.author.label(class="form-control-label") }}
+                        {{ form.author(class="form-control form-control-lg") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.category.label(class="form-control-label") }}
+                        {{ form.category(class="form-control form-control-lg") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.ebook_file.label(class="form-control-label") }}
+                        {{ form.ebook_file(class="form-control-file") }}
+                        {% if form.ebook_file.errors %}
+                            {% for error in form.ebook_file.errors %}
+                                <span class="text-danger">{{ error }}</span><br>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-primary btn-block") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

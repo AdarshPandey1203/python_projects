@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}E-books{% endblock %}
+{% block content %}
+    <h1>Digital Library (E-books)</h1>
+    <div class="row">
+        {% for ebook in ebooks %}
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ ebook.title }}</h5>
+                        <p class="card-text">by {{ ebook.author }}</p>
+                        <p class="card-text"><small class="text-muted">{{ ebook.category }}</small></p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group">
+                                <a href="{{ url_for('download_ebook', ebook_id=ebook.id) }}" class="btn btn-sm btn-outline-primary">Download</a>
+                                {% if ebook.file_path.endswith('.pdf') %}
+                                    <a href="{{ url_for('read_ebook', ebook_id=ebook.id) }}" class="btn btn-sm btn-outline-secondary">Read Online</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

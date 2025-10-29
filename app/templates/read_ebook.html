@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Read E-book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pdfjs/web/viewer.css') }}">
+    <script src="{{ url_for('static', filename='pdfjs/build/pdf.js') }}"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        #viewerContainer {
+            position: absolute;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="viewerContainer">
+        <div id="viewer" class="pdfViewer"></div>
+    </div>
+
+    <script type="text/javascript">
+        var url = '{{ url_for('static', filename='ebooks/' + ebook_file) }}';
+
+        var pdfjsLib = window['pdfjs-dist/build/pdf'];
+        pdfjsLib.GlobalWorkerOptions.workerSrc = '{{ url_for('static', filename='pdfjs/build/pdf.worker.js') }}';
+
+        var loadingTask = pdfjsLib.getDocument(url);
+        loadingTask.promise.then(function(pdf) {
+            pdf.getPage(1).then(function(page) {
+                var scale = 1.5;
+                var viewport = page.getViewport({ scale: scale });
+
+                var canvas = document.createElement('canvas');
+                var context = canvas.getContext('2d');
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                var viewer = document.getElementById('viewer');
+                viewer.appendChild(canvas);
+
+                var renderContext = {
+                    canvasContext: context,
+                    viewport: viewport
+                };
+                page.render(renderContext);
+            });
+        });
+    </script>
+</body>
+</html>

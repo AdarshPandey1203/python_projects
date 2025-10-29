@@ -1,0 +1,97 @@
+/* Soft Red Theme */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+body {
+    background-color: #FFF5F5;
+    color: #4E4E4E;
+    font-family: 'Nunito', sans-serif;
+}
+
+.navbar {
+    background-color: #FFE3E3;
+    box-shadow: 0 2px 4px rgba(0,0,0,.05);
+    border-bottom: 1px solid #E96666;
+}
+
+.card {
+    background-color: #FFE3E3;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    transition: transform .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.form-control {
+    border-radius: 10px;
+    background-color: #FFF5F5;
+    color: #4E4E4E;
+    border: 1px solid #E96666;
+}
+
+.btn-primary {
+    background-color: #E96666;
+    border-color: #E96666;
+    color: #FFF5F5;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background-color: #d35454;
+    border-color: #d35454;
+}
+
+.btn {
+    border-radius: 10px;
+}
+
+a {
+    color: #E96666;
+}
+
+a:hover {
+    color: #d35454;
+}
+
+.nav-link.active {
+    background-color: #d35454;
+    color: #FFF5F5 !important; /* Use !important to ensure override */
+    border-radius: 5px;
+}
+
+.account-img {
+    height: 125px;
+    width: 125px;
+    object-fit: cover;
+    border: 2px solid #E96666;
+}
+
+.profile-placeholder {
+    height: 125px;
+    width: 125px;
+    border: 2px dashed #E96666;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background-color: #FFF5F5;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.profile-placeholder span {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #E96666;
+}
+
+.profile-placeholder p {
+    margin: 0;
+    color: #E96666;
+}

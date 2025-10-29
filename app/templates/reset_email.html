@@ -1,0 +1,6 @@
+<p>Dear {{ user.username }},</p>
+<p>To reset your password, please follow this link:</p>
+<p><a href="{{ url_for('reset_token', token=token, _external=True) }}">{{ url_for('reset_token', token=token, _external=True) }}</a></p>
+<p>If you did not make this request then simply ignore this email and no changes will be made.</p>
+<p>Sincerely,</p>
+<p>The Smart Library Team</p>

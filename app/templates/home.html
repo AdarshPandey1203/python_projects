@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <div class="jumbotron">
+        <h1 class="display-4">Welcome to the Smart Library!</h1>
+        <p class="lead">Your one-stop solution for managing and accessing books.</p>
+        <hr class="my-4">
+        <p>Explore our collection, borrow books, and manage your account with ease.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('books') }}" role="button">Browse Books</a>
+    </div>
+{% endblock %}

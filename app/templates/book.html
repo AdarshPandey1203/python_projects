@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-md-8">
+            <h2>{{ book.title }}</h2>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <p><strong>Category:</strong> {{ book.category }}</p>
+            <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+            <p><strong>Quantity Available:</strong> {{ book.quantity }}</p>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Actions</h5>
+                    {% if book.quantity > 0 %}
+                        <form action="{{ url_for('borrow_book', book_id=book.id) }}" method="POST">
+                            <button type="submit" class="btn btn-primary btn-block">Borrow</button>
+                        </form>
+                    {% else %}
+                        <button type="button" class="btn btn-secondary btn-block" disabled>Out of Stock</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+{% block title %}Browse Books{% endblock %}
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Browse Books</h1>
+        <form class="form-inline" method="GET" action="{{ url_for('books') }}" onsubmit="return false;">
+            <input class="form-control mr-sm-2" type="search" placeholder="Search by title or author" aria-label="Search" name="search" id="searchInput" value="{{ search_query }}">
+            <select class="form-control mr-sm-2" name="category" id="categoryFilter">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-outline-primary my-2 my-sm-0" type="submit" style="display: none;">Search</button>
+        </form>
+    </div>
+
+    <div class="row" id="bookContainer">
+        {% for book in books.items %}
+            <div class="col-md-4 book-card">
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title"><a href="{{ url_for('book', book_id=book.id) }}">{{ book.title }}</a></h5>
+                        <p class="card-text">by {{ book.author }}</p>
+                        <p class="card-text"><small class="text-muted">{{ book.category }}</small></p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group">
+                                <a href="{{ url_for('book', book_id=book.id) }}" class="btn btn-sm btn-outline-secondary">View</a>
+                                {% if book.quantity > 0 %}
+                                    <form action="{{ url_for('borrow_book', book_id=book.id) }}" method="POST" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">Borrow</button>
+                                    </form>
+                                {% else %}
+                                    <button type="button" class="btn btn-sm btn-outline-danger" disabled>Out of Stock</button>
+                                {% endif %}
+                            </div>
+                            <small class="text-muted">{{ book.quantity }} available</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if books.has_prev %}
+                <li class="page-item"><a class="page-link" href="{{ url_for('books', page=books.prev_num, search=search_query) }}">Previous</a></li>
+            {% else %}
+                <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+            {% endif %}
+
+            {% for page_num in books.iter_pages() %}
+                {% if page_num %}
+                    <li class="page-item {% if books.page == page_num %}active{% endif %}">
+                        <a class="page-link" href="{{ url_for('books', page=page_num, search=search_query) }}">{{ page_num }}</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if books.has_next %}
+                <li class="page-item"><a class="page-link" href="{{ url_for('books', page=books.next_num, search=search_query) }}">Next</a></li>
+            {% else %}
+                <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+<script>
+document.getElementById('searchInput').addEventListener('keyup', filterBooks);
+document.getElementById('categoryFilter').addEventListener('change', filterBooks);
+
+function filterBooks() {
+    let filter = document.getElementById('searchInput').value.toUpperCase();
+    let category = document.getElementById('categoryFilter').value;
+    let bookContainer = document.getElementById('bookContainer');
+    let bookCards = bookContainer.getElementsByClassName('book-card');
+
+    for (let i = 0; i < bookCards.length; i++) {
+        let title = bookCards[i].getElementsByClassName('card-title')[0];
+        let author = bookCards[i].getElementsByClassName('card-text')[0];
+        let bookCategory = bookCards[i].querySelector('small.text-muted').textContent.trim();
+
+        let titleText = title ? (title.textContent || title.innerText) : '';
+        let authorText = author ? (author.textContent || author.innerText) : '';
+        let textValue = (titleText + authorText).toUpperCase();
+
+        let matchesSearch = (textValue.indexOf(filter) > -1);
+        let matchesCategory = (category === '' || bookCategory === category);
+
+        if (matchesSearch && matchesCategory) {
+            bookCards[i].style.display = "";
+        } else {
+            bookCards[i].style.display = "none";
+        }
+    }
+}
+</script>
+{% endblock %}

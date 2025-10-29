@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Edit User Role{% endblock %}
+{% block content %}
+    <div class="card card-body">
+        <h3>Edit User Role for {{ user.username }}</h3>
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.role.label(class="form-control-label") }}
+                {{ form.role(class="form-control form-control-lg") }}
+            </div>
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+    </div>
+{% endblock %}
